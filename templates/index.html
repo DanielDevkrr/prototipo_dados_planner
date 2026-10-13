@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devices Móveis | Gestão Executiva</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">D</div><div><strong>DEVICES</strong><span>MÓVEIS · PORTFÓLIO</span></div></div>
+    <div class="nav-label">GESTÃO</div>
+    <a class="nav-item active" href="#overview"><span>▦</span> Visão executiva</a>
+    <a class="nav-item" href="#tasks-section"><span>☷</span> Atividades</a>
+    <a class="nav-item" href="#history-section"><span>◷</span> Evolução semanal</a>
+    <div class="sidebar-bottom"><div class="live-dot"></div><div><strong>Piloto local</strong><small>Dados de demonstração</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="breadcrumb">PORTFÓLIO <span>/</span> DEVICES MÓVEIS</div>
+      <div class="top-actions"><span class="updated" id="updated-label">Atualizando dados…</span><button class="btn btn-outline" id="import-open">↑ Importar Excel do Planner</button><a class="btn btn-primary" href="/api/export.csv">Exportar CSV ↗</a></div>
+    </header>
+    <section class="page-heading" id="overview">
+      <div><div class="eyebrow">ACOMPANHAMENTO EXECUTIVO</div><h1>Visão geral do portfólio</h1><p>Uma visão semanal do andamento, dos prazos e dos pontos que precisam de atenção.</p></div>
+      <div class="period-chip"><span class="period-dot"></span><span id="period-label">Referência de hoje</span></div>
+    </section>
+    <div class="demo-banner"><span class="banner-icon">i</span><div><strong>Ambiente de demonstração</strong><span>Os números iniciais são fictícios. Importe uma exportação sanitizada do Planner para testar com a estrutura real.</span></div><button id="dismiss-banner" aria-label="Fechar">×</button></div>
+    <section class="kpi-grid" id="kpis">
+      <article class="kpi-card"><div class="kpi-top"><span>ITENS NO PLANO</span><span class="kpi-icon purple">▦</span></div><div class="kpi-value" id="kpi-total">—</div><div class="kpi-foot">Total de tarefas importadas</div></article>
+      <article class="kpi-card"><div class="kpi-top"><span>EM ABERTO</span><span class="kpi-icon violet">◷</span></div><div class="kpi-value" id="kpi-active">—</div><div class="kpi-foot">Ainda não concluídas</div></article>
+      <article class="kpi-card"><div class="kpi-top"><span>CONCLUÍDAS</span><span class="kpi-icon green">✓</span></div><div class="kpi-value" id="kpi-completed">—</div><div class="kpi-sub" id="kpi-completion-pct">—% do total</div><div class="progress-track"><div id="completion-bar" class="progress-fill"></div></div></article>
+      <article class="kpi-card"><div class="kpi-top"><span>ATRASADAS</span><span class="kpi-icon red">!</span></div><div class="kpi-value" id="kpi-overdue">—</div><div class="kpi-foot">Prazo vencido e não concluídas</div></article>
+      <article class="kpi-card"><div class="kpi-top"><span>BLOQUEADAS</span><span class="kpi-icon amber">Ⅱ</span></div><div class="kpi-value" id="kpi-blocked">—</div><div class="kpi-foot">Status requer atenção</div></article>
+    </section>
+    <section class="content-grid">
+      <article class="panel status-panel">
+        <div class="panel-heading"><div><h2>Distribuição por status</h2><p>Como as tarefas estão distribuídas neste momento</p></div><span class="mini-tag">ATUAL</span></div>
+        <div class="status-layout"><div class="donut-wrap"><div class="donut" id="status-donut"><div class="donut-center"><strong id="donut-total">—</strong><span>tarefas</span></div></div></div><div class="legend" id="status-legend"></div></div>
+      </article>
+      <article class="panel priority-panel">
+        <div class="panel-heading"><div><h2>Prioridades</h2><p>Distribuição das tarefas por prioridade</p></div></div>
+        <div id="priority-chart" class="bar-chart"></div>
+      </article>
+    </section>
+    <section class="panel attention-panel">
+      <div class="panel-heading"><div><h2>Pontos de atenção</h2><p>Atrasos, bloqueios e prazos nos próximos sete dias</p></div><span class="attention-count" id="attention-count">0 itens</span></div>
+      <div class="table-wrap"><table><thead><tr><th>ATIVIDADE</th><th>RESPONSÁVEL</th><th>STATUS</th><th>PRAZO</th><th>PRIORIDADE</th></tr></thead><tbody id="attention-table"></tbody></table></div>
+    </section>
+    <section class="panel tasks-panel" id="tasks-section">
+      <div class="panel-heading"><div><h2>Atividades do plano</h2><p>Pesquise e filtre os registros importados do Planner</p></div><span class="mini-tag" id="task-count">0 REGISTROS</span></div>
+      <div class="filters">
+        <div class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Buscar atividade, categoria ou responsável…"></div>
+        <select id="status-filter"><option value="">Todos os status</option><option>Em andamento</option><option>Não iniciado</option><option>Concluído</option><option>Bloqueado</option><option>Não definido</option></select>
+        <select id="priority-filter"><option value="">Todas as prioridades</option></select>
+        <select id="assignee-filter"><option value="">Todos os responsáveis</option></select>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>ATIVIDADE</th><th>CATEGORIA / BUCKET</th><th>RESPONSÁVEL</th><th>STATUS</th><th>PRAZO</th><th>PRIORIDADE</th></tr></thead><tbody id="tasks-table"></tbody></table></div>
+      <div class="table-footer"><span id="table-summary">—</span><button class="text-button" id="clear-filters">Limpar filtros</button></div>
+    </section>
+    <section class="panel history-panel" id="history-section">
+      <div class="panel-heading"><div><h2>Evolução semanal</h2><p>Snapshots salvos a cada importação — reimportar no mesmo dia substitui o snapshot daquele dia.</p></div><span class="mini-tag">HISTÓRICO</span></div>
+      <div id="history-content" class="history-content"><div class="empty-state">Carregando histórico…</div></div>
+    </section>
+    <footer><span>DEVICES MÓVEIS · PILOTO DE GESTÃO</span><span>FastAPI · SQLite · Dados locais</span></footer>
+  </main>
+  <dialog id="import-dialog" class="import-dialog"><form id="upload-form"><button type="button" class="dialog-close" id="import-close">×</button><div class="eyebrow">ATUALIZAÇÃO DE DADOS</div><h2>Importar Planner</h2><p>Selecione a exportação Excel padrão do Planner. O arquivo será processado localmente por esta aplicação.</p><label class="upload-zone" for="file-input"><span class="upload-icon">↑</span><strong id="file-label">Escolher arquivo Excel</strong><small>.xlsx, .xlsm ou .xls · até 15 MB</small><input type="file" id="file-input" accept=".xlsx,.xlsm,.xls" required></label><div class="upload-note">A importação substitui o estado atual desta instância. O histórico semanal permanece salvo. Use apenas arquivos autorizados e sanitizados no piloto.</div><div id="upload-result" class="upload-result" hidden></div><div class="dialog-actions"><button type="button" class="btn btn-outline" id="cancel-upload">Cancelar</button><button type="submit" class="btn btn-primary" id="upload-submit">Importar dados</button></div></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
